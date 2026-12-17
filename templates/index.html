@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{url_for('static' , filename = 'style.css')}}">
+    <title>Sales Predicter</title>
+</head>
+<body>
+    <table>
+        <tr>
+            <td><label>Enter the date: </label></td>
+            <td><input type="text" placeholder="date_of_selling" name ="name1" id="name1" ></td>
+        </tr>
+        <tr>
+            <td><label>Enter the store_id: </label></td>
+            <td><input type="number" id="name2" placeholder="Store_id ex - 1,2,3,.." name="name2"></td>
+        </tr>
+        <tr>
+            <td><label>Enter the item_id: </label></td>
+            <td><input type="number"  id="name3" placeholder="Item_id ex - 1,2,3,4..." name="name3"></td>
+        </tr>
+        <tr>
+            <td><label>Enter the item price: </label></td>
+            <td><input type="number" id="name4" placeholder="Price" name = "name4"></td>
+        </tr>
+        <tr>
+            <td><label>Did you do any promotion?</label></td>
+            <td><select name="name5" id="name5">
+                <option value=1>Yes</option>
+                <option value=0>No</option>
+            </select></td>
+        </tr>
+        <tr>
+            <td><label>Enter the day:</label></td>
+            <td><select name="name6" id="name6">
+                <option value=0>Monday</option>
+                <option value=1>Tuesday</option>
+                <option value=2>Wednesday</option>
+                <option value=3>Thursday</option>
+                <option value=4>Friday</option>
+                <option value=5>Saturday</option>
+                <option value=6>Sunday</option>
+            </select></td>
+        </tr>
+        <tr>
+            <td><label>Enter the month</label></td>
+            <td><select name="name7" id="name7">
+                <option value=1>January</option>
+                <option value=2>February</option>
+                <option value=3>March</option>
+                <option value=4>April</option>
+                <option value=5>May</option>
+                <option value=6>June</option>
+                <option value=7>July</option>
+                <option value=8>August</option>
+                <option value=9>September</option>
+                <option value=10>October</option>
+                <option value=11>November</option>
+                <option value=12>December</option>
+            </select></td>
+        </tr>
+        <tr>
+            <td><label>Predict: </label></td>
+            <td><button onclick = "predict()" id="btn"></button></td>
+        </tr>
+        <tr>
+            <td><label>Prediction: </label></td>
+            <td><p id="result">Your predcition will be displayed here: </p></td>
+        </tr>
+    </table>
+    <script>
+        var btn = document.getElementById('btn');
+        var result = document.getElementById('result');
+        var values = [];
+        
+        btn.addEventListener('click',predict);
+        async function predict(){
+            for (var i=1;i<=7;i++){
+            var valuess = document.getElementById(`name${i}`);
+            values.push(valuess.value);
+            };
+            var fetch_data = await fetch('/predict',{
+                method:"POST",
+                headers:{
+                    'Content-Type' : 'application/json'
+                },
+                body:JSON.stringify(values),
+            });
+            result.textContent = await fetch_data.text();
+            
+        };
+        
+
+    </script>
+    
+</body>
+</html>
